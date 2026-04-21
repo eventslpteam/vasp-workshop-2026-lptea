@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundations of DFT Simulations with VASP</title>
+
+    <style>
+        :root {
+            --main-blue: #00468c;
+            --light-gray: #f9f9f9;
+            --success-green: #d4edda;
+            --dark-green: #155724;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            background-color: #fff;
+        }
+
+        /* ===== LAYOUT ===== */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 240px;
+            background: var(--main-blue);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .sidebar h3, .sidebar h4 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 8px 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .sidebar a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .sidebar hr {
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin: 15px 0;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .content {
+            margin-left: 260px;
+            padding: 20px;
+            max-width: 900px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--main-blue);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-logos img {
+            max-height: 100px;
+        }
+
+        h1 { color: var(--main-blue); margin-bottom: 5px; }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .organizer {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .box {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .overview-box {
+            background-color: var(--light-gray);
+            border-left: 5px solid var(--main-blue);
+        }
+
+        .register-box {
+            background-color: var(--success-green);
+            border: 1px solid #c3e6cb;
+            text-align: center;
+        }
+
+        .register-box a {
+            color: var(--dark-green);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        section { margin-bottom: 30px; }
+
+        h2 {
+            color: var(--main-blue);
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .day {
+            background: #eee;
+            padding: 10px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        .time {
+            white-space: nowrap;
+            font-weight: bold;
+            color: var(--main-blue);
+            width: 120px;
+        }
+
+        footer p {
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 800px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                margin-left: 0;
+            }
+
+            .header-logos {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ===== SIDEBAR MENU ===== -->
+    <nav class="sidebar">
+        <h3>Workshop Menu</h3>
+        <a href="vasp-workshop.pdf" target="_blank">Program</a>
+        <a href="https://forms.gle/D6jvNapas9r4eryh9">Registration</a>
+
+        <hr>
+
+        <h4>Materials</h4>
+        <!-- <a href="#">Slides Day 1</a>
+        <a href="#">Slides Day 2</a>
+        <a href="#">Tutorials</a>
+        <a href="#">Data Files</a>
+        <a href="flyer.pdf" target="_blank">Download Flyer (PDF)</a> -->
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="content">
+
+        <header>
+            <div class="header-logos">
+                <img src="univ-medea.png" alt="University of Medea">
+                <img src="logo-lptea.png" alt="LPTEA Logo">
+            </div>
+
+            <h1>Foundations of DFT Simulations with VASP</h1>
+            <p class="subtitle">A Two-Day Hands-On Workshop for Beginners</p>
+
+            <p>
+                <strong>22–23 June 2026</strong><br>
+                <a href="https://maps.app.goo.gl/C2zdpbNTUFATCwRV8">
+                    Conference Room, Research Laboratories Building
+                </a>
+            </p>
+
+            <div class="organizer">
+                Organized by the Laboratory of Physics of Experimental Techniques and its Applications (PTEA)<br>
+                Instructor: Dr. Ahmed Redha Benrekia
+            </div>
+        </header>
+
+        <section class="box overview-box">
+            <h3>Workshop Overview</h3>
+            <p>
+                VASP (Vienna Ab initio Simulation Package) is a powerful tool for quantum mechanical calculations
+                in materials science and chemistry using molecular dynamics and DFT methods.
+                This workshop is designed to demystify its "black box" and provide practical experience with 3D systems.
+            </p>
+        </section>
+
+        <section>
+            <h2>Objectives</h2>
+            <ul>
+                <li>Understand core concepts of DFT calculations.</li>
+                <li>Learn basic principles of total energy calculations.</li>
+                <li>Overcome the Input/Output barrier.</li>
+                <li>Gain practical experience with real 3D systems.</li>
+            </ul>
+        </section>
+
+        <section class="box register-box">
+            <div>Participation is <strong>FREE</strong>.</div>
+
+            <a href="https://forms.gle/D6jvNapas9r4eryh9">
+                👉 CLICK HERE TO REGISTER NOW
+            </a>
+
+            <br><br>
+            <strong>Deadline 8 June 2026</strong>
+        </section>
+
+        <section>
+            <h2>Workshop Program</h2>
+
+            <div class="day">Day 1: Foundations & The Ground State</div>
+            <table>
+                <tr><td class="time">09:00 - 09:30</td><td>Welcome, Setup, and HPC Login</td></tr>
+                <tr><td class="time">09:30 - 10:45</td><td><strong>Session 1:</strong> Theory for Users (Schrödinger to DFT)</td></tr>
+                <tr><td class="time">11:00 - 12:30</td><td><strong>Session 2:</strong> The VASP Toolbox (INCAR, POSCAR, POTCAR, KPOINTS)</td></tr>
+                <tr><td class="time">13:30 - 15:00</td><td><strong>Session 3:</strong> Hands-on: Relaxing Bulk Silicon</td></tr>
+                <tr><td class="time">15:15 - 16:45</td><td><strong>Session 4:</strong> Hands-on: Analyzing Results & Convergence</td></tr>
+            </table>
+
+            <div class="day">Day 2: Properties of Bulk Crystals</div>
+            <table>
+                <tr><td class="time">09:15 - 10:30</td><td><strong>Session 5:</strong> Wavefunctions to Properties (Band Structures & DOS)</td></tr>
+                <tr><td class="time">10:45 - 12:30</td><td><strong>Session 6:</strong> Hands-on: Calculating the Band Gap of Silicon</td></tr>
+                <tr><td class="time">13:30 - 15:00</td><td><strong>Session 7:</strong> Hands-on: Data Visualization (py4vasp & VESTA)</td></tr>
+                <tr><td class="time">15:15 - 16:30</td><td><strong>Session 8:</strong> Next Steps: Beyond Bulk Crystals & Best Practices</td></tr>
+            </table>
+        </section>
+
+        <footer>
+            <a href="https://maps.app.goo.gl/C2zdpbNTUFATCwRV8">
+                <p>Venue: Conference Room, Research Laboratories Building, University of Medea</p>
+            </a>
+        </footer>
+
+    </div>
+</div>
+
+</body>
+</html>
